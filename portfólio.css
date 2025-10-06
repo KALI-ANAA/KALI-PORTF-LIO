@@ -1,0 +1,555 @@
+/* --- IMPORTAÇÃO DA FONTE PERSONALIZADA --- */
+@font-face {
+  font-family: 'Midnight Galactic'; 
+  src: url('Midnight\ Gelactic\ DEMO\ VERSION.otf') format('truetype'); 
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --preto: #0d0d0d;
+  --cinza: #1f1f1f;
+  --branco: #ffffff;
+  --rosa: #ff4fa3; 
+  --rosa-neon: #ff0077; 
+  --fonte-principal: 'Poppins', sans-serif;
+  
+  /* FONTE DE DESTAQUE AGORA É MIDNIGHT GALACTIC */
+  --fonte-destaque: 'Midnight Galactic', sans-serif;
+}
+
+/* HABILITA SCROLL SUAVE PARA TODOS OS NAVEGADORES */
+html {
+  scroll-behavior: smooth;
+}
+
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* BODY */
+body {
+  font-family: var(--fonte-principal);
+  background: var(--preto);
+  color: var(--branco);
+  line-height: 1.6;
+  position: relative;
+}
+
+/* CONFIGURAÇÃO DO VÍDEO DE FUNDO */
+#background-video {
+    position: fixed; 
+    top: 50%;
+    left: 50%;
+    min-width: 100%; 
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    z-index: -2; 
+    object-fit: cover;
+    /* Efeito sutil de neblina */
+    filter: brightness(0.7) blur(1px) contrast(1.1); 
+}
+
+/* OVERLAY ESCURO PARA GARANTIR LEGIBILIDADE CONTRA A TEXTURA */
+body::after {
+    content: '';
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75); /* Mais escuro */
+    z-index: -1;
+    pointer-events: none; 
+}
+
+
+/* NAV BAR */
+header {
+  position: sticky; 
+  top: 0;
+  width: 100%;
+  background: rgba(13, 13, 13, 0.95);
+  backdrop-filter: blur(5px);
+  padding: 1rem 2rem;
+  z-index: 100;
+  box-shadow: 0 4px 10px rgba(255, 0, 119, 0.3);
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.logo { 
+    font-size: 1.5rem; 
+    font-family: var(--fonte-destaque);
+}
+.logo span { color: var(--rosa); }
+
+.nav-links { list-style: none; display: flex; gap: 2rem; } 
+.nav-links a {
+  color: var(--branco);
+  text-decoration: none;
+  font-weight: 600;
+  padding-bottom: 5px;
+  position: relative;
+  transition: all 0.3s ease-out;
+}
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--rosa-neon);
+    transition: width 0.3s ease-out;
+}
+.nav-links a:hover::after {
+    width: 100%;
+}
+/* ESTILO PARA O LINK ATIVO NA NAV BAR */
+.nav-links a.active {
+    color: var(--rosa-neon);
+    text-shadow: 0 0 5px var(--rosa-neon);
+}
+.nav-links a.active::after {
+    width: 100%;
+    animation: pulseLink 1.5s ease-in-out infinite alternate; 
+}
+
+
+/* SEÇÕES GERAIS */
+section {
+  padding: 6rem 2rem;
+  min-height: 100vh;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* TÍTULOS DE SEÇÃO (H2) */
+h2 {
+    font-family: var(--fonte-destaque);
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--rosa);
+    text-shadow: 0 0 5px var(--rosa-neon); 
+    
+    /* ANIMAÇÃO DE MOVIMENTO E PISCADA */
+    animation: 
+        pulseTitle 2s ease-in-out infinite alternate, 
+        shakeTitle 4s ease-in-out infinite; 
+}
+
+/* Card de Apresentação na Seção Sobre */
+.about-card {
+    /* Herda o estilo base do .card (fundo, borda, animação), mas ajusta o tamanho */
+    max-width: 900px;
+    margin: 30px auto; /* Centraliza */
+    text-align: left; /* Mantém o texto dentro do card justificado à esquerda */
+    padding: 40px;
+    
+    /* Aplica a animação de pulso/piscada */
+    animation: pulseBorder 1.5s ease-in-out infinite alternate;
+}
+.texto-sobre {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+
+/* HOME (Início) */
+#inicio {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 10rem;
+}
+
+/* CONTAINER DA FOTO E NOME - Animação de flutuação E ESCALA */
+.profile-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+    
+    /* ANIMAÇÃO DE MOVIMENTO */
+    animation: floatAndPulse 2.5s ease-in-out infinite alternate;
+    transition: transform 0.5s ease-in-out; 
+}
+.profile-container:hover .profile-pic {
+    transform: scale(1.08); 
+    box-shadow: 
+        0 0 25px var(--rosa-neon), 
+        0 0 60px rgba(255, 0, 119, 0.9);
+}
+
+/* FOTO DE PERFIL */
+.profile-pic {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+  
+  /* EFEITO NEON ROSA */
+  box-shadow: 
+    0 0 15px var(--rosa-neon), 
+    0 0 40px rgba(255, 0, 119, 0.7); 
+  border: 4px solid var(--rosa-neon);
+  transition: transform 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+}
+
+/* NOME ABAIXO DA FOTO */
+.profile-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--rosa-neon);
+    text-shadow: 0 0 5px var(--rosa-neon);
+}
+
+/* TEXTO DESTAQUE */
+.inicio h1 {
+  font-family: var(--fonte-destaque); 
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
+}
+/* CURSOR PISCANDO PARA O EFEITO DE ESCRITA */
+.neon-cursor {
+    display: inline-block;
+    color: var(--rosa-neon);
+    font-weight: bold;
+    animation: blinkCursor 0.7s step-end infinite;
+    margin-left: 2px;
+}
+/* SUBTÍTULO */
+.subtitle {
+  font-family: var(--fonte-principal);
+  font-size: 1.6rem;
+  font-weight: 600; 
+  background: linear-gradient(90deg, #ff0077, #ff4fa3, #ff70b5);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  /* ANIMAÇÃO DUPLA: Gradiente de movimento e Piscada Neon */
+  animation: 
+    gradientMove 8s ease infinite,
+    neonBlink 1.5s step-end infinite alternate; 
+}
+
+
+/* FERRAMENTAS - CARDS (CORRIGIDO: TEXTO CENTRALIZADO) */
+.ferramentas-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.tool-card {
+    background: var(--cinza);
+    border: 2px solid var(--rosa);
+    border-radius: 10px;
+    padding: 20px;
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* CORREÇÃO: Centraliza o texto */
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    /* Aplica animação de pulso/piscada */
+    animation: pulseBorder 1.5s ease-in-out infinite alternate;
+}
+
+.tool-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--rosa-neon);
+    box-shadow: 0 0 20px rgba(255, 0, 119, 0.5);
+}
+
+.tool-card img { 
+    width: 70px;
+    height: 70px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+}
+
+.tool-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--branco);
+}
+
+/* PROJETOS - Cards (CORRIGIDO: TEXTO CENTRALIZADO) */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px; 
+  margin-top: 50px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card {
+  background: var(--cinza); 
+  border: 1px solid var(--rosa-neon); 
+  padding: 20px;
+  border-radius: 10px;
+  
+  /* CORREÇÃO: Centraliza o texto */
+  text-align: center;
+  
+  color: var(--branco);
+  transition: transform 0.3s, box-shadow 0.3s;
+  /* Aplica animação de pulso/piscada */
+  animation: pulseBorder 1.5s ease-in-out infinite alternate;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(255, 0, 119, 0.4);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+    color: var(--rosa);
+    margin-bottom: 10px;
+}
+
+.card a {
+  color: var(--rosa-neon);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Contato */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 400px;
+  margin: 30px auto 0;
+}
+input, textarea {
+  padding: 0.8rem;
+  border: 1px solid var(--rosa);
+  border-radius: 5px;
+  background: var(--cinza);
+  color: var(--branco);
+}
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--rosa-neon);
+    box-shadow: 0 0 5px var(--rosa-neon);
+}
+
+button {
+  background: var(--rosa-neon);
+  color: var(--branco);
+  padding: 0.8rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+button:hover { background: #ff70b5; }
+
+.lista-contato {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+.lista-contato li a {
+    color: var(--rosa);
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 1.1rem;
+}
+.lista-contato li a:hover {
+    color: var(--rosa-neon);
+    border-bottom: 1px solid var(--rosa-neon);
+}
+
+/* Footer */
+footer {
+  background: var(--cinza);
+  padding: 1rem;
+  text-align: center;
+}
+
+/* --- ESTILOS DO CARD DE MENSAGEM DE SUCESSO (MODAL) --- */
+
+.modal {
+    display: none; /* Começa oculto */
+    position: fixed; 
+    z-index: 200; /* Acima de tudo */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9); /* Fundo escuro semitransparente */
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex; /* Mostra o modal */
+}
+
+.modal-content {
+    /* Reutiliza o estilo base do .card, mas centraliza o conteúdo */
+    background: var(--cinza);
+    border: 2px solid var(--rosa-neon); 
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    
+    /* ANIMAÇÃO DE ENTRADA DO MODAL */
+    animation: fadeIn 0.3s ease-out, pulseBorder 1.5s ease-in-out infinite alternate;
+}
+
+.modal-content h3 {
+    color: var(--rosa-neon);
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+    text-shadow: 0 0 5px var(--rosa-neon);
+}
+
+.modal-content p {
+    margin-bottom: 25px;
+}
+
+.neon-button {
+    background: var(--rosa-neon);
+    color: var(--branco);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 10px rgba(255, 0, 119, 0.5);
+}
+.neon-button:hover {
+    background: #ff70b5;
+    box-shadow: 0 0 15px var(--rosa-neon);
+}
+
+/* --- ANIMAÇÕES --- */
+
+/* 1. Animação Flutuante E PULSAÇÃO para o .profile-container (Foto) */
+@keyframes floatAndPulse {
+  0%, 100% { 
+    transform: translateY(0px) scale(1); 
+    box-shadow: none; 
+  }
+  50% { 
+    transform: translateY(-15px) scale(1.03); 
+    box-shadow: none; 
+  }
+}
+
+/* Animação de pulso/piscada para borda/sombra dos cards e modal */
+@keyframes pulseBorder {
+    0%, 100% {
+        border-color: var(--rosa);
+        box-shadow: 0 0 10px rgba(255, 0, 119, 0.3);
+    }
+    50% {
+        border-color: var(--rosa-neon);
+        box-shadow: 0 0 25px var(--rosa-neon), 0 0 40px rgba(255, 0, 119, 0.7);
+    }
+}
+
+/* Animação do cursor piscante para o efeito de escrita */
+@keyframes blinkCursor {
+    from, to { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Animação do link ativo na navbar */
+@keyframes pulseLink {
+    0%, 100% { background-color: var(--rosa-neon); opacity: 1; }
+    50% { background-color: #ff70b5; opacity: 0.8; }
+}
+
+/* 2. Animação de Gradiente no Subtítulo */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 3. EFEITO DE PISCADA NEON PARA O SUBTÍTULO */
+@keyframes neonBlink {
+  0%, 70%, 100% { 
+    opacity: 1; 
+    text-shadow: 0 0 2px var(--branco), 0 0 10px var(--rosa-neon);
+  }
+  75%, 95% { 
+    opacity: 0.8; 
+    text-shadow: 0 0 1px var(--branco), 0 0 5px var(--rosa-neon);
+  }
+}
+
+/* 4. EFEITO DE PISCADA NEON PARA OS TÍTULOS H2 */
+@keyframes pulseTitle {
+  0% { 
+    color: var(--rosa-neon);
+    text-shadow: 0 0 10px var(--rosa-neon), 0 0 20px rgba(255, 0, 119, 0.6);
+  }
+  100% { 
+    color: var(--rosa);
+    text-shadow: 0 0 5px var(--rosa-neon);
+  }
+}
+
+/* 5. EFEITO DE MOVIMENTO SUTIL PARA OS TÍTULOS H2 */
+@keyframes shakeTitle {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+
+/* 6. Animação de entrada do modal */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Classes de Animação de Entrada */
+.initial-hidden {
+    opacity: 0 !important;
+    transform: translateY(20px) scale(0.8) !important;
+}
+.animated-element {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.animated-element.visible {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+}

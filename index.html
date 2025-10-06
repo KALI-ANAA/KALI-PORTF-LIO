@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio - Kali | Desenvolvedora Web</title>
+  <meta name="description" content="Portfólio pessoal com projetos e habilidades em desenvolvimento web.">
+  <link rel="stylesheet" href="portfólio.css">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  
+</head>
+<body>
+  
+  <video autoplay muted loop id="background-video">
+      <source src="WhatsApp Video 2025-10-06 at 17.25.28.mp4" type="video/mp4"> 
+      Seu navegador não suporta a tag de vídeo.
+  </video>
+  
+  <div id="success-modal" class="modal">
+    <div class="modal-content card">
+        <h3>Mensagem Enviada!</h3>
+        <p>Sua mensagem foi recebida com sucesso. Em breve, entrarei em contato.</p>
+        <button id="close-modal-btn" class="neon-button">Fechar</button>
+    </div>
+  </div>
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">Meu<span>Portfólio</span></h1>
+      <ul class="nav-links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#ferramentas">Ferramentas</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <main>
+    <section id="inicio" class="inicio">
+      <div class="profile-container animated-element initial-hidden" data-animation="zoom-in" data-delay="0s">
+          <img src="perfil.jpeg" alt="Foto de Perfil" class="profile-pic">
+          <p class="profile-name">KALI</p> 
+      </div>
+      
+      <h1 class="animated-element initial-hidden" data-animation="slide-up" data-delay="0.2s">
+        Olá, eu sou a <span id="typing-text" style="color:var(--rosa-neon);"></span>
+      </h1> 
+      
+      <p class="subtitle animated-element initial-hidden" data-animation="slide-up" data-delay="0.4s">Desenvolvedora Web | Criando soluções modernas</p>
+    </section>
+
+    <section id="sobre" class="sobre">
+      <h2>Sobre Mim</h2>
+      
+      <div class="about-card card">
+          <p class="texto-sobre">Sou estudante iniciante na área de Web Design, mas tenho grande interesse em seguir carreira nesse campo. Estou sempre em busca de aprendizado e aprimoramento, explorando novas ferramentas e técnicas. Já desenvolvo pequenos projetos e procuro constantemente evoluir minhas habilidades. Sou dedicada, comprometida e acredito no crescimento contínuo para me tornar uma profissional cada vez melhor.</p>
+      </div>
+    </section>
+
+    <section id="ferramentas" class="ferramentas">
+      <h2>Ferramentas</h2>
+      <div class="ferramentas-grid">
+        
+        <div class="tool-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
+          <p class="tool-name">HTML5</p>
+        </div>
+        
+        <div class="tool-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+          <p class="tool-name">CSS3</p>
+        </div>
+        
+        <div class="tool-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS">
+          <p class="tool-name">JavaScript</p>
+        </div>
+        
+        <div class="tool-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+          <p class="tool-name">Python</p>
+        </div>
+        
+      </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+      <h2>Projetos</h2>
+      <div class="cards">
+        <div class="card">
+          <img src="BLOG.png" alt="BLOG DE NOTÍCIAS">
+          <h3>BLOG DE NOTÍCIAS</h3>
+          <p>Layout responsivo e semântico, criado para otimizar a navegação de notícias. Demonstro domínio em Grid/Flexbox para estruturar múltiplos blocos de conteúdo.</p>
+          <a href="#" target="_blank">Ver Projeto</a>
+        </div>
+        <div class="card">
+          <img src="CONVITE.png" alt="CONVITE DE ANIVERSÁRIO">
+          <h3>CONVITE</h3>
+          <p>Criação de um convite digital temático usando CSS puro para animações e efeitos visuais.</p>
+          <a href="#" target="_blank">Ver Projeto</a>
+        </div>
+        <div class="card">
+          <img src="CALCULADORA.png" alt="CALCULADORA SIMPLES">
+          <h3>CALCULADORA</h3>
+          <p>Calculadora funcional implementada com JavaScript, aplicando fundamentos da lógica e manipulação de DOM.</p>
+          <a href="#" target="_blank">Ver Projeto</a>
+        </div>
+        
+        <div class="card">
+          <img src="FLOR.png" alt="FLOR ANIMADA">
+          <h3>FLOR ANIMADA</h3>
+          <p>Demonstração de animações complexas em CSS Keyframes e transformações para criar um elemento visual dinâmico.</p>
+          <a href="#" target="_blank">Ver Projeto</a>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section id="contato" class="contato">
+      <h2>Entre em Contato</h2>
+      <p>Você pode me encontrar nas seguintes plataformas:</p>
+      <ul class="lista-contato">
+          
+          <li><a href="https://www.instagram.com/kali.anaa?igsh=MTUwZjF4Zmg3Mng5MQ==" target="_blank">Instagram</a></li>
+          <li><a href="https://wa.me/+5597981218285" target="_blank">WhatsApp</a></li>
+      </ul>
+
+      <form>
+          <input type="text" placeholder="Seu Nome" required>
+          <input type="email" placeholder="Seu E-mail" required>
+          <textarea placeholder="Sua Mensagem" rows="5" required></textarea>
+          <button type="submit">Enviar Mensagem</button>
+      </form>
+    </section>
+  </main>
+  
+  <footer>
+    <p>© 2025 - Desenvolvido por Kali</p>
+  </footer>
+
+  <script src="portfólio.script.js"></script>
+</body>
+</html>
